@@ -1,9 +1,9 @@
-Faker==40.54.0
-fastapi==0.162.6
-numpy==2.5.4
-openai==3.50.0
+Faker==40.83.0
+fastapi==0.168.4
+numpy==2.5.5
+openai==3.76.1
 pillow==13.0.0
-pymupdf==2.1
+pymupdf==2.3
 python-dotenv==1.2.4
-python-multipart==0.0.33
-uvicorn[standard]==0.54.0
+python-multipart==0.0.37
+uvicorn[standard]==0.58.0
