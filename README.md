@@ -52,6 +52,12 @@ To reach it from other machines, run it as a systemd user service and publish it
 
 The app itself only listens on 127.0.0.1. There's no login, so anyone on your tailnet can use it.
 
+### Running a live copy with CommandCenter
+
+CommandCenter uses `commandcenter.yml` to install and test each release, then points the service at `~/apps/datacreator/current`. Each release links to the same `data/` folder and `.env` file, so your templates, runs and settings survive updates.
+
+The **Update** button stays hidden because a release isn't a git clone. CommandCenter deploys updates instead.
+
 ## How it works
 
 1. **Templates.** Upload a blank PDF; multi-page and rotated pages are fine. Drag boxes where data should go. The printed label next to each box is read to suggest a field name, a data type and a drawing style. For example, "Surname" becomes `last_name`, "Next of kin" becomes a full name for person 2, a small box next to "Female" becomes a tick box, and "Dose" on the row for "Medication 2" is named `dose_2`. Each field has:
@@ -140,6 +146,8 @@ app/
   uk_data.py     towns/postcodes/dialling codes, medications, conditions…
   fonts/         handwriting + signature fonts from Google Fonts (SIL OFL / Apache 2.0; see fonts/licenses/)
 static/          single-page front end: app.js (router) + js/ui.js, js/state.js, js/views/*.js (plain ES modules, no build step)
+commandcenter.yml  live copy configuration
+scripts/install-release.sh  sets up a live copy release
 scripts/make_sample_forms.py
 tests/
 data/            (git-ignored) SQLite DB, uploaded templates, run outputs
