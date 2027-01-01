@@ -151,6 +151,7 @@ def _env_value(v: str) -> str:
 def write_env(path: Path, updates: dict[str, str]) -> None:
     """Set VAR=value for each update, in place. Other lines (and comments) are kept as they are; variables
     that aren't in the file yet are appended at the end. Written atomically with mode 0600."""
+    path = path.resolve()  # Replace the shared file, leaving a release's .env symlink intact.
     lines = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
     pending = dict(updates)
     out = []

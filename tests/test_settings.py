@@ -152,6 +152,21 @@ def test_runtime_reload(env, client):
     ai.reset_client()
 
 
+def test_save_through_symlink_keeps_link_and_updates_target(env, monkeypatch, client):
+    release = env.parent / "release"
+    release.mkdir()
+    link = release / ".env"
+    link.symlink_to(env)
+    monkeypatch.setenv("DATACREATOR_ENV_FILE", str(link))
+    env.chmod(0o644)
+    before = env.read_text()
+
+    assert client.put("/api/settings", json={"concurrency": 4}).status_code == 200
+    assert link.is_symlink() and link.resolve() == env.resolve()
+    assert env.read_text() == before + "\nAI_CONCURRENCY=4\n"
+    assert stat.S_IMODE(env.stat().st_mode) == 0o600
+
+
 def test_missing_env_file_is_created(tmp_path, monkeypatch, env, client):
     path = tmp_path / "sub" / "new.env"
     monkeypatch.setenv("DATACREATOR_ENV_FILE", str(path))

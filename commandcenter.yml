@@ -1,0 +1,19 @@
+name: DataCreator
+server: vps-one
+run:
+  type: systemd
+  units: [datacreator.service]
+health: http://127.0.0.1:8765/api/status
+# CommandCenter backs up kept paths. The old project's data/ becomes stale.
+data: []
+keep: [data, .env]
+commands:
+  install: ./scripts/install-release.sh
+  test: .venv/bin/python -m pytest -q tests
+trial:
+  command: ./run.sh
+  env:
+    PORT: "{port}"
+    DATACREATOR_DATA: "{scratch}/data"
+    DATACREATOR_ENV_FILE: "{scratch}/.env"
+  path: /api/status
